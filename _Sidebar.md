@@ -1,128 +1,102 @@
-<div align="center">
+# MW32011NCP
+### MW3 2011 Native Controller Project
 
-<h2>MW32011NCP</h2>
-<p><b>MW3 2011 Native Controller Project</b></p>
-
-</div>
-
-<hr>
+---
 
 <details open>
-<summary><b>📌 Overview</b></summary>
+<summary>📌 <b>Overview</b></summary>
 
 <br>
 
-<a href="Home">🏠 Home</a><br>
-<a href="Changelog">📋 Changelog</a><br>
-<a href="FAQ">❓ FAQ</a>
+🏠 [Home](Home)  
+📋 [Changelog](Changelog)  
+❓ [FAQ](FAQ)
 
 </details>
 
-<br>
+---
 
 <details open>
-<summary><b>🚀 Getting Started</b></summary>
+<summary>🚀 <b>Getting Started</b></summary>
 
 <br>
 
-<a href="Installation-Guide">📥 Installation Guide</a><br>
+📥 [Installation Guide](Installation-Guide)
+
+🎮 **Controller Setup**
+
+&nbsp;&nbsp;└─ [Controller Setup](Controller-Setup)
+
+</details>
+
+---
 
 <details>
-<summary>🎮 Controller Setup</summary>
+<summary>⚙️ <b>Configuration</b></summary>
 
 <br>
 
-&nbsp;&nbsp;&nbsp;↳ <a href="Controller-Setup">Controller Setup</a><br>
-&nbsp;&nbsp;&nbsp;↳ Supported Controllers<br>
-&nbsp;&nbsp;&nbsp;↳ Button Layouts<br>
-&nbsp;&nbsp;&nbsp;↳ Input Behaviour
+⚙️ [Configuration](Configuration)
+
+&nbsp;&nbsp;├─ Controller Mapping  
+&nbsp;&nbsp;└─ Advanced Settings
 
 </details>
 
-</details>
-
-<br>
+---
 
 <details>
-<summary><b>⚙️ Configuration</b></summary>
+<summary>🛠 <b>Support</b></summary>
 
 <br>
 
-<a href="Configuration">Configuration Overview</a><br>
-Controller Mapping<br>
-Advanced Settings
+🐛 [Troubleshooting](Troubleshooting)  
+⚠️ [Known Issues](Known-Issues)  
+✅ [Compatibility](Compatibility)
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><b>🛠 Support</b></summary>
+<summary>🧩 <b>Development</b></summary>
 
 <br>
 
-<a href="Troubleshooting">🐛 Troubleshooting</a><br>
-<a href="Known-Issues">⚠️ Known Issues</a><br>
-<a href="Compatibility">✅ Compatibility</a>
+📝 [Development Notes](Development-Notes)
+
+📚 **Technical Documentation**
+
+&nbsp;&nbsp;├─ Input System  
+&nbsp;&nbsp;├─ Hooking  
+&nbsp;&nbsp;├─ Engine Integration  
+&nbsp;&nbsp;└─ Internal Structures  
+
+🔬 **Research**
+
+&nbsp;&nbsp;├─ Reverse Engineering Notes  
+&nbsp;&nbsp;├─ Testing Reports  
+&nbsp;&nbsp;└─ Findings  
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><b>🧩 Development</b></summary>
+<summary>🔗 <b>Project</b></summary>
 
 <br>
 
-<a href="Development-Notes">📝 Development Notes</a><br>
-
-<details>
-<summary>📚 Technical Documentation</summary>
-
-<br>
-
-&nbsp;&nbsp;&nbsp;↳ Input System<br>
-&nbsp;&nbsp;&nbsp;↳ Hooking<br>
-&nbsp;&nbsp;&nbsp;↳ Engine Integration<br>
-&nbsp;&nbsp;&nbsp;↳ Internal Structures
+💻 Repository  
+🐛 Issues  
+💬 Discussions
 
 </details>
 
-<br>
-
-<details>
-<summary>🔬 Research</summary>
+---
 
 <br>
 
-&nbsp;&nbsp;&nbsp;↳ Reverse Engineering Notes<br>
-&nbsp;&nbsp;&nbsp;↳ Testing Reports<br>
-&nbsp;&nbsp;&nbsp;↳ Findings
-
-</details>
-
-</details>
-
-<br>
-
-<details>
-<summary><b>🔗 Project</b></summary>
-
-<br>
-
-Repository<br>
-Issues<br>
-Discussions
-
-</details>
-
-<hr>
-
-<div align="center">
-
-<sub>
-⚠️ Wiki Status: Work in Progress<br>
-🚧 Project Status: Pre-Alpha
-</sub>
-
-</div>
+> ⚠️ **Wiki Status:** Work in Progress  
+>
+> 🚧 **Project Status:** Pre-Alpha
