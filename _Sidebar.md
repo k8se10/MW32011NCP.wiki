@@ -1,84 +1,63 @@
+<div align="center">
+
 # MW32011NCP
 ### MW3 2011 Native Controller Project
 
----
+</div>
+
+<hr>
 
 <details>
-<summary>📌 Overview</summary>
+<summary>📌 <b>Overview</b></summary>
 
-- [Home](Home)
-- [Changelog](Changelog)
-- [FAQ](FAQ)
+<div style="margin-left:20px">
+
+├── <a href="Home">🏠 Home</a><br>
+├── <a href="Changelog">📋 Changelog</a><br>
+└── <a href="FAQ">❓ FAQ</a>
+
+</div>
 
 </details>
 
----
+<br>
 
 <details>
-<summary>🚀 Getting Started</summary>
+<summary>🚀 <b>Getting Started</b></summary>
 
-- [Installation Guide](Installation-Guide)
+<div style="margin-left:20px">
 
-<details>
-<summary>🎮 Controller Setup</summary>
+├── <a href="Installation-Guide">📥 Installation Guide</a><br>
+└── 🎮 Controller Setup<br>
 
-- [Supported Controllers](Controller-Setup)
-- [Controller Mapping](Configuration)
+<div style="margin-left:20px">
+
+├── <a href="Supported-Controllers">Supported Controllers</a><br>
+├── <a href="Controller-Mapping">Button Layouts</a><br>
+└── <a href="Input-Behaviour">Input Behaviour</a>
+
+</div>
+
+</div>
 
 </details>
 
-</details>
-
----
+<br>
 
 <details>
-<summary>⚙️ Configuration</summary>
+<summary>⚙️ <b>Configuration</b></summary>
 
-- [Configuration Overview](Configuration)
-- [Custom Bindings](Configuration)
-- [Advanced Settings](Configuration)
+<div style="margin-left:20px">
 
-</details>
+├── <a href="Configuration">Configuration Overview</a><br>
+├── <a href="Controller-Mapping">Controller Mapping</a><br>
+└── <a href="Advanced-Settings">Advanced Settings</a>
 
----
-
-<details>
-<summary>🛠 Troubleshooting & Support</summary>
-
-- [Troubleshooting](Troubleshooting)
-- [Known Issues](Known-Issues)
-- [Compatibility](Compatibility)
+</div>
 
 </details>
 
----
+<br>
 
 <details>
-<summary>🧩 Development</summary>
-
-<details>
-<summary>📚 Documentation</summary>
-
-- [Development Notes](Development-Notes)
-- [Technical Documentation](Technical-Documentation)
-
-</details>
-
-<details>
-<summary>🔬 Research</summary>
-
-- Reverse Engineering Notes
-- Input System Research
-- Engine Documentation
-
-</details>
-
-</details>
-
----
-
-<details>
-<summary>🔗 Project</summary>
-
-- [Repository](https://github.com/)
-- [Issues](https://github.com
+<summary>🛠 <b>Support</
