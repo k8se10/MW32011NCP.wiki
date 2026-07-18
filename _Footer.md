@@ -2,22 +2,25 @@
 
 <div align="center">
 
-**MW3 2011 Native Controller Support**
+### MW32011NCP
+**MW3 2011 Native Controller Project**
 
-A community-made project restoring native controller support to  
+<br>
+
+Restoring the native console controller experience to  
 **Call of Duty: Modern Warfare 3 (2011) on PC**
 
 <br>
 
-📖 [Wiki Home](Home) •  
-🐛 [Report an Issue](https://github.com/) •  
-💬 [Discussions](https://github.com/) •  
-📦 [Repository](https://github.com/)
+[Home](Home) | [Installation](Installation-Guide) | [Controller Setup](Controller-Setup) | [Configuration](Configuration) | [Troubleshooting](Troubleshooting)
 
 <br>
 
-⚠️ **Wiki Status: Work in Progress**  
-Documentation is actively being developed alongside the project.
+---
+
+⚠️ **Wiki Status: Work in Progress**
+
+This documentation is actively being built alongside development and will continue expanding until **Beta**.
 
 <br>
 
@@ -25,6 +28,6 @@ Documentation is actively being developed alongside the project.
 
 <br>
 
-© MW3 2011 Native Controller Support Contributors
+Made with ❤️ by the MW32011NCP contributors
 
 </div>
