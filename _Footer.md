@@ -12,19 +12,13 @@ Restoring the native console controller experience to
 
 <br>
 
-[Home](Home) | [Installation](Installation-Guide) | [Controller Setup](Controller-Setup) | [Configuration](Configuration) | [Troubleshooting](Troubleshooting)
+[Home](Home) | [Installation](Installation-Guide) | [Controller Setup](Controller-Setup) | [Configuration](Configuration) | [Compatibility](Compatibility) | [Known Issues](Known-Issues) | [FAQs](FAQs) | [Troubleshooting](Troubleshooting)
 
 <br>
 
 ---
 
-⚠️ **Wiki Status: Work in Progress**
-
-This documentation is actively being built alongside development and will continue expanding until **Beta**.
-
-<br>
-
-**Project Status:** Pre-Alpha
+**Project Status:** Alpha — v0.2.1
 
 <br>
 

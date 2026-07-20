@@ -1,31 +1,50 @@
 # Technical Documentation
 
-> ⚠️ This page is currently under construction.
-
 ## Overview
 
--
+MW3 (2011) ships on PC with **zero working controller input path** — confirmed via the binary's own PE import table: no `xinput*.dll`, no `dinput8.dll`, no `DirectInput8Create`/`GetRawInputData` call anywhere. This isn't a hidden setting to unlock; the code to read a controller simply isn't there. This project supplies it, by hooking the game's own real internal engine functions directly and feeding them from XInput.
 
-## Input System
+## Why Native, Not an Emulator
 
--
+Every other "controller support" option for games like this works by faking keyboard/mouse input (synthetic key taps, injected mouse deltas) underneath a mapper tool — poll → convert to a key/mouse event → OS input queue → the game's own keyboard/mouse-delta processing. That's a real, measurable translation layer.
 
-## Hooking
+This project instead writes straight into the engine's real per-frame input path — the `usercmd_t` movement/button bytes, the raw pitch/yaw angle accumulators, and (where the engine requires it) the real internal button-state (`kbutton_t`) calls the game's own code reads — from inside the game's own process, on the game's own frame tick. No OS-level input event, no intermediate queue, no keyboard/mouse pipeline to pass through. That removes a full layer of translation and buffering, which is the core reason input feel and latency matches native console analog input rather than approximating it through an emulation layer.
 
--
+**Three narrow, deliberate exceptions** exist where an extensive search found no locatable native trigger for a specific input, and a real keypress is synthesized instead (Survival's ready-up, an AI-squadmate call-in, and the scoreboard/objectives button) — everything else, including all of movement/look/combat, drives real internal engine state directly. See [`re_notes/known_issues.md`](https://github.com/k8se10/MW32011NCP/blob/main/re_notes/known_issues.md) for the specific reasoning behind each.
 
-## Engine Integration
+## Architecture
 
--
+```
+iw5sp.exe (unmodified game logic)
+    │  loads d3d9.dll from its own directory first (standard Windows DLL search order)
+    ▼
+our proxy d3d9.dll                    ← real injection point, ships beside the exe
+    │  forwards all real d3d9 exports to the genuine system d3d9.dll
+    │  hooks IDirect3D9::CreateDevice to subclass the real device's window
+    ▼
+XInput poll (linked by us — the game has none) → deadzone + response curve
+    ▼
+Two per-frame injection points, since they run at different times:
+    │  the gameplay-simulation tick (halts while paused)
+    │      — movement, look, buttons, ADS, Sprint, Hold Breath, Reload, weapon switch
+    │  a WndProc subclass + timer (keeps running even while paused)
+    │      — the pause menu's own open/close
+    ▼
+Real internal engine calls: button-state (down/up) calls for ADS/Reload/Sprint/
+Hold Breath; real dispatch tables for weapon switch and D-pad actionslots;
+real menu-forwarding calls for D-pad/A menu navigation
+```
 
-## Reverse Engineering Notes
+Every hook target is found via signature scanning or live memory analysis at runtime — never a hardcoded address blindly assumed stable across game updates. See [`re_notes/iw5sp.md`](https://github.com/k8se10/MW32011NCP/blob/main/re_notes/iw5sp.md) for the complete reverse-engineering log: every function found, every dead end ruled out, and why.
 
--
+## Reverse Engineering Approach
 
-## Internal Structures
+- **Tools**: Ghidra for static analysis/decompilation, a debugger for live verification, and memory-diffing techniques to find dynamically-allocated state that doesn't have a fixed static address.
+- **`iw5sp.exe`** (Campaign/Survival) and **`iw5mp.exe`** (Multiplayer) are separately-built binaries — a function or offset found in one is never assumed to carry over to the other. Multiplayer hasn't been started at all.
+- **Verify live, always.** A hook isn't considered "done" until it's confirmed working during actual play — "builds clean" and "confirmed working" are treated as two different, separately-tracked states throughout this project's own documentation.
 
--
+## Where to Go Deeper
 
-## Research
-
--
+- [`re_notes/iw5sp.md`](https://github.com/k8se10/MW32011NCP/blob/main/re_notes/iw5sp.md) — the complete, function-by-function reverse-engineering log.
+- [`re_notes/known_issues.md`](https://github.com/k8se10/MW32011NCP/blob/main/re_notes/known_issues.md) — the full research trail behind every open issue, including raw addresses and disassembly notes.
+- [[Development Notes]] — the project's own contribution/testing standards.
