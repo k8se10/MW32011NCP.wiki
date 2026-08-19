@@ -20,18 +20,23 @@ Check [[Known Issues]] first — a real, honest breakdown of exactly what's conf
 
 Keyboard/mouse is meant to stay strictly additive and unaffected — if you notice a real regression (a real, reproducible case did happen once during development and was fixed), please report it with your `proxy_d3d9.log` attached; this is treated seriously since it's not supposed to happen.
 
+### The game feels laggy or stutters during a long session
+
+**Make sure you're on v0.3.3 or later.** A real, evidence-backed extended-session stuttering bug (a log file that grew unbounded, a controller-poll thread that never stopped over-scanning, and a diagnostic log with broken dedup) was found and fixed in v0.3.3 — confirmed "much better" in direct testing. If you're still on an older build, updating is the fix, not a config change. One narrower residual dip (specifically when looking toward enemies) remains open and is believed GPU-side, not something this project's own hooks are causing — see [[Known Issues]].
+
 ### The game crashes or gets stuck
 
 - Grab `proxy_d3d9.log` immediately — for a crash, the log often shows hooks installing successfully followed by an abrupt stop, which is a real, useful signature for diagnosing the cause.
 - Note what you were doing right before it happened (which mission/mode, which button, ADS or not, etc.) — as specific as possible.
-- A handful of features are already known to be actively unsafe and are shipped **disabled** specifically because they crashed during testing (vibration/rumble is the main one) — if you didn't manually re-enable anything experimental, this shouldn't be the cause.
+- If you enabled a PREVIEW/WIP feature (the custom Options screen, native DualSense/gyro support) and hit a crash, mention that explicitly — those are the least-tested parts of the current build. See [[Known Issues]].
 
 ### Reporting a Bug
 
-Open an issue on the [GitHub repository](https://github.com/k8se10/MW32011NCP/issues). Please include:
+The best place for player-facing bug reports and feedback is the project's **Nexus Mods forum** (Bug Reports topic) — that's the channel actively watched for community reports. You can also open an issue on the [GitHub repository](https://github.com/k8se10/MW32011NCP/issues) if you prefer. Either way, please include:
 - What you were doing, what you expected, and what happened instead.
 - Your `proxy_d3d9.log` file, especially if the game crashed or got stuck.
 - Which mission/mode (Campaign mission name, or Survival) if relevant.
+- Your controller type and connection (Xbox/XInput, or DualSense USB/Bluetooth) — DualSense reports in particular are actively being chased, see [[Known Issues]].
 
 See [`CONTRIBUTING.md`](https://github.com/k8se10/MW32011NCP/blob/main/CONTRIBUTING.md) on GitHub if you'd like to help fix something yourself.
 

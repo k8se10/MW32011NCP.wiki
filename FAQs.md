@@ -26,7 +26,7 @@ For **retail Steam Campaign/Survival** (`iw5sp.exe`), this is a single-player/of
 
 ### Does this support all controllers?
 
-Any XInput-compatible controller — see [[Controller Setup]] for detail. No controller-specific code exists; anything Windows presents as an XInput device works identically.
+Any XInput-compatible controller (Xbox, or DualShock/DualSense through an XInput-emulating wrapper like Steam Input) — see [[Controller Setup]] for detail. As of v0.3.2, there's also a PREVIEW/WIP native DualSense backend that talks to the controller directly over raw HID, bypassing Steam Input — but its Bluetooth path is currently confirmed broken (garbled stick input) and its USB path has never been independently confirmed working either. Stick with an XInput-emulating wrapper for DualSense today unless you're specifically helping test the native path.
 
 ### Does this work on Steam Deck / Linux?
 
@@ -44,7 +44,7 @@ See [[Technical Documentation]] — short version: a proxy `d3d9.dll` gets loade
 
 ### When will Beta release?
 
-No fixed date — see [[Development Notes]] for the project's stage definitions. Beta means practically feature-complete; the project is currently in Alpha, with several major systems (aim assist, vibration, button glyphs, the real options menu) still being built out. Check [[Changelogs]] for release-by-release progress.
+No fixed date — see [[Development Notes]] for the project's stage definitions. Beta means practically feature-complete; the project is currently in Alpha. Vibration and button glyphs are both live-confirmed working now, and aim assist has been permanently removed rather than being a pending item — what's still ahead is mainly DualSense (especially Bluetooth), playtesting the preview Options screen, and closing the remaining Campaign/Special Ops and A-glyph gaps. Check [[Changelogs]] for release-by-release progress.
 
 ### Can I contribute?
 

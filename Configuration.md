@@ -4,7 +4,9 @@
 
 All tunable values — sensitivity, ADS slowdown, hold thresholds, button/stick layout, and more — live in **`mw3ncp_config.ini`**, written next to `d3d9.dll` the first time the project runs. Every option is pre-filled with its default value and a comment explaining it, so the file is self-documenting from the moment it appears — nothing needs to be configured by hand to get started.
 
-Changes take effect on the **next launch** — there's no live-reload yet, and no in-game options screen (a real native one is in progress, see [[Known Issues]]). This file is the interim way to tune the project.
+**Config changes hot-reload while the game is running (v0.2.5+)** — save the ini and the mod picks up the change within about a second, no restart needed, with a short on-screen "MW32011NCP Config Reloaded" confirmation.
+
+**Existing config files carry forward automatically across updates (v0.2.5+).** An internal `[Meta] ConfigVersion` marker (not a setting — don't edit it by hand) lets the mod detect an older file and migrate it: every setting you already tuned is kept, and any key that got renamed is carried over to its closest new equivalent instead of silently resetting.
 
 ## Configuration File
 
@@ -15,31 +17,46 @@ Changes take effect on the **next launch** — there's no live-reload yet, and n
 
 | Section | Key | Default | What it does |
 |---|---|---|---|
-| `[Look]` | `Sensitivity` | `250` | Look-stick turn rate, degrees/second at full deflection |
+| `[Look]` | `SensitivityHorizontal` | `250` | Look-stick yaw (left/right) turn rate, degrees/second at full deflection |
+| `[Look]` | `SensitivityVertical` | `250` | Look-stick pitch (up/down) turn rate, degrees/second at full deflection — split from a single `Sensitivity` key in v0.2.5 |
 | `[Look]` | `AdsSlowdownStrength` | `1.75` | ADS zoom-aware look slowdown strength (`0` = off, `1` = fully proportional to zoom, higher = more aggressive) |
-| `[Look]` | `AdsSlowdownBaseline` | `0.65` | Multiplies on top of the strength curve — lower = more slowdown even at minimal zoom |
+| `[Look]` | `AdsSlowdownBaseline` | `0.65` | Multiplies the strength curve above across every zoom level equally — lower = more slowdown at all zoom levels |
+| `[Look]` | `AdsCloseRangeSlowdownStrength` | `0.35` | Extra slowdown that only meaningfully affects low-zoom weapons (pistols/iron sights) without over-slowing scoped weapons. Not yet independently live-confirmed |
 | `[Look]` | `InvertLook` | `0` | OG console "Invert Look" — flips vertical look |
 | `[Look]` | `AccelerationRampMs` | `33` | Milliseconds for look turn-rate to ramp from 0 to full speed after the stick leaves neutral, matching real console MW2/Black Ops behavior. `0` = instant response |
 | `[Stance]` | `ProneHoldThresholdMs` | `400` | B: hold-vs-tap threshold for the stance ladder |
 | `[Interact]` | `HoldThresholdMs` | `300` | X: how long Interact must be held before it fires (a quick tap reloads instead) |
 | `[Survival]` | `ReadyUpHoldThresholdMs` | `740` | Y: hold-to-ready-up threshold between Survival waves |
+| `[Movement]` | `AutoMantleEnabled` | `0` | **Confirmed working (v0.3.3), still off by default by design** — opt in deliberately. Automatically mantles over obstacles while sprinting and pushing the stick fully forward, gated on the game's own real ledge-availability signal |
+| `[Movement]` | `AutoMantleForwardConeDegrees` | `45` | Total cone width, centered on straight-forward, the left stick must fall within for auto-mantle to fire |
+| `[Movement]` | `AutoMantleMinStickMagnitude` | `0.9` | Left stick deflection `[0,1]` must be at least this close to full for auto-mantle to consider firing |
 | `[Bindings]` | `ButtonLayout` | `Default` | `Default` / `Tactical` / `Lefty` / `TacticalLefty` — see [[Controller Setup]] |
 | `[Bindings]` | `StickLayout` | `Default` | `Default` / `Southpaw` / `Legacy` / `LegacySouthpaw` — see [[Controller Setup]] |
 | `[Bindings]` | `FlipTriggers` | `0` | Independently swaps RT↔RB and LT↔LB, combining with whichever `ButtonLayout` is active |
-| `[AimAssist]` | `Enabled` | `0` | Own from-scratch aim assist — **experimental, not functional**, must stay `0` |
-| `[AimAssist]` | `Range` | `1200` | Max world-unit distance to a target for it to be considered at all |
-| `[AimAssist]` | `ConeDegrees` | `6` | Half-angle of the "near crosshair" cone a target must be within |
-| `[AimAssist]` | `FrictionStrength` | `0.6` | How much to slow look-turn near a valid target (`0`–`1`) |
-| `[AimAssist]` | `MagnetismDegreesPerSecond` | `40` | Max degrees/second the crosshair gets pulled toward a valid target |
-| `[Vibration]` | `Enabled` | `1` | Currently has **no effect** — rumble is disabled at its install point after crashing the game at startup (see [[Known Issues]]) |
-| `[Vibration]` | `FireIntensity` / `FireDurationMs` / `DamagePerPoint` / `DamageMaxIntensity` / `DamageDurationMs` | various | Rumble tuning — inert while `Enabled` has no effect |
+| `[Vibration]` | `Enabled` | `1` | Real controller rumble — fire and damage vibration are both physically confirmed working (rebuilt on safer hook targets after an earlier version crashed at startup) |
+| `[Vibration]` | `FireIntensity` | `0.55` | Motor strength `[0,1]` on each real shot fired |
+| `[Vibration]` | `FireDurationMs` | `90` | Milliseconds a fire pulse takes to decay to zero |
+| `[Vibration]` | `DamagePerPoint` | `0.05` | Motor strength added per point of real damage taken |
+| `[Vibration]` | `DamageMaxIntensity` | `1.0` | Hard cap on damage-rumble strength regardless of damage amount |
+| `[Vibration]` | `DamageDurationMs` | `200` | Milliseconds a damage pulse takes to decay to zero |
+| `[Gyro]` | `Enabled` | `0` | **PREVIEW/WIP, DualSense only.** Gyro-aim as an additive look delta on top of stick look. Off by default — genuinely untested against real hardware, unlike this project's other tunables |
+| `[Gyro]` | `Sensitivity` | — | Raw gyro-rate multiplier — not a claimed degrees/second conversion, real calibration hasn't been solved yet |
+| `[Gyro]` | `InvertPitch` / `InvertYaw` | `0` | Correct the gyro axis-to-look mapping if it turns out backwards on your hardware (a best-effort guess, not verified live) |
+| `[Options]` | `UseCustomOptionsScreen` | `0` | **PREVIEW/WIP.** Enables a fully custom-drawn replacement Options screen (every real vanilla tab plus real rebind capture) that draws over the real Options screen. Compiles clean but genuinely has not been played — no in-game toggle exists on purpose. See [[Known Issues]] |
 | `[Experimental]` | `FireNotifyQueueKick` | `1` | Internal fix that makes Predator Missile's launch reach its native listener — leave on unless told otherwise |
+| `[Experimental]` | `BindResolverHookLogging` / `HudFontIdLogging` / `HudGlyphPositionLogging` | `0` | Diagnostic logging for the controller-glyph pipeline — heavy, meant for brief targeted use only, not for normal play |
+| `[Experimental]` | `GlyphPositionEditMode` | `0` | Dev tool: an in-game click-and-drag F2/F3 overlay for calibrating glyph icon positions on a specific screen |
+| `[Experimental]` | `CaptureRuntimeMenuAssets` | `0` | Dev tool: dumps real menu material textures to disk while a menu is open, for the `.menu` renderer research project |
+| `[Experimental]` | `FrametimeBenchmarkLogging` | `0` | Writes a real per-frame `frametime_benchmark.csv` (own hook costs broken out) — how the v0.3.3 stutter causes were actually found, not guessed |
+
+**A note on `[AimAssist]`**: aim assist was **permanently removed from the codebase in v0.2.2**, following VAC-risk research — there is no `[AimAssist]` section in current config files at all, not a disabled one. If you're reading an old guide that mentions `[AimAssist] Enabled`, it refers to a pre-v0.2.2 build that is no longer distributed.
 
 ## Recommended Settings
 
-The defaults above have all been individually live-tested and tuned against real hardware to feel close to real console CoD — treat them as a solid starting point, not something you necessarily need to change. If you do tune sensitivity, start with `Sensitivity` alone before touching the ADS-slowdown curve.
+The defaults above have all been individually live-tested and tuned against real hardware to feel close to real console CoD — treat them as a solid starting point, not something you necessarily need to change. If you do tune sensitivity, start with `SensitivityHorizontal`/`SensitivityVertical` alone before touching the ADS-slowdown curve.
 
 ## See Also
 
 - [[Controller Setup]] — button/stick layout tables
+- [[Known Issues]] — status of the preview/WIP features referenced above
 - [[Troubleshooting]] — if a setting doesn't seem to apply

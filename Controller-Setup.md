@@ -2,9 +2,11 @@
 
 ## Supported Controllers
 
-This project uses **XInput**, so any XInput-compatible controller works — most commonly Xbox controllers (360/One/Series). DualShock/DualSense controllers work too as long as they're running through an XInput-compatible driver/wrapper (e.g. Steam Input configured to emulate an Xbox controller, or DS4Windows). No controller-specific code exists in this project — anything the OS presents as an XInput device should behave identically.
+This project uses **XInput** as its primary backend, so any XInput-compatible controller works out of the box — most commonly Xbox controllers (360/One/Series). DualShock/DualSense controllers also work through an XInput-compatible driver/wrapper (Steam Input configured to emulate an Xbox controller, DS4Windows, etc).
 
-No plug-and-play detection UI exists yet — just plug in your controller before or during play; the project polls XInput every frame and picks up input automatically.
+**PREVIEW/WIP: native DualSense support (v0.3.2+).** A separate raw-HID backend now talks to a real DualSense directly, bypassing Steam Input entirely, and adds first-pass gyro-aim (`[Gyro]` in `mw3ncp_config.ini`, off by default). This exists specifically because Steam Input's own translation layer was found unreliable for this project's glyph/input detection. **Current status**: USB DualSense has never been independently confirmed working against real hardware; **Bluetooth DualSense stick input is confirmed garbled/unusable** on real hardware despite three real fixes — root cause not yet found. See [[Known Issues]] before relying on either path for gameplay; an XInput-emulating wrapper remains the safer choice for DualSense today.
+
+No plug-and-play detection UI exists — just plug in your controller before or during play. **The active controller/backend is locked once at boot (v0.3.3+)** for performance reasons — reconnecting the same device mid-session works fine, but switching to a different controller slot or between XInput/DualSense needs a relaunch to be picked up.
 
 ## Current Control Map (Xbox layout)
 
@@ -25,6 +27,8 @@ No plug-and-play detection UI exists yet — just plug in your controller before
 | Start | Opens **and** closes the pause menu | ✅ |
 | Back | Scoreboard/objectives | 🟡 Implemented, not yet separately confirmed live |
 | D-pad | Killstreaks/attachments/loadout-dependent actionslots; also full menu item navigation with A to select | ✅ |
+| All buttons (glyph icons) | Real controller-glyph icons in in-game hints and menu corner hints, instead of keyboard key names | ✅ Confirmed live (see [[Known Issues]] for the remaining highlighted-item-glyph screen gaps) |
+| Fire / taking damage (vibration) | Controller rumble on weapon fire and taking damage | ✅ Confirmed live — see [[Configuration]]'s `[Vibration]` section |
 
 **Stance ladder (B):**
 
@@ -65,7 +69,7 @@ Set via `StickLayout` in `mw3ncp_config.ini`.
 
 ## Recommended Settings
 
-The shipped defaults (`Sensitivity=250`, `AdsSlowdownStrength=1.75`, `AccelerationRampMs=33`) have all been individually live-tested and tuned against real hardware to feel close to real console CoD — a good starting point rather than something to necessarily change. See [[Configuration]] for what each value does if you want to adjust to taste.
+The shipped defaults (`SensitivityHorizontal`/`SensitivityVertical=250`, `AdsSlowdownStrength=1.75`, `AccelerationRampMs=33`) have all been individually live-tested and tuned against real hardware to feel close to real console CoD — a good starting point rather than something to necessarily change. See [[Configuration]] for what each value does if you want to adjust to taste.
 
 ## Input Behaviour
 

@@ -12,6 +12,13 @@ This project instead writes straight into the engine's real per-frame input path
 
 **Three narrow, deliberate exceptions** exist where an extensive search found no locatable native trigger for a specific input, and a real keypress is synthesized instead (Survival's ready-up, an AI-squadmate call-in, and the scoreboard/objectives button) — everything else, including all of movement/look/combat, drives real internal engine state directly. See [`re_notes/known_issues.md`](https://github.com/k8se10/MW32011NCP/blob/main/re_notes/known_issues.md) for the specific reasoning behind each.
 
+## Newer Architecture Pieces (v0.3.2+)
+
+- **Native DualSense backend** (`dualsense_input.cpp`) — a raw-HID backend that enumerates and reads a real DualSense's USB/Bluetooth HID reports directly (`SetupDiGetClassDevs`/`CreateFileW`/`ReadFile`), translating them into the same `XINPUT_GAMEPAD_*` values the rest of the codebase already consumes. Bypasses Steam Input entirely, by design. See [[Known Issues]] for its current (broken-over-Bluetooth) status.
+- **Locked-source controller polling** (v0.3.3) — the background poll thread now determines the active controller/backend once at boot and locks onto it for the session, instead of rescanning every possible device every tick. A real fix for a genuine extended-session performance regression — see [[Known Issues]].
+- **Runtime asset capture and a `.menu` file renderer** (`tools/ui_harness/`) — an internal research tool that parses and renders the game's real `.menu` UI definition files outside the running game, used to investigate menu layout/coordinate-transform behavior without needing to be live in-game to inspect it. Not a player-facing feature.
+- **Per-frame benchmark tool** (`frame_benchmark.h/cpp`, `[Experimental] FrametimeBenchmarkLogging`) — writes real per-frame timing data (via `QueryPerformanceCounter`) broken down by this project's own hook costs, specifically so a felt stutter can be checked against real evidence instead of guessed. This is how the v0.3.3 stutter fixes were actually found.
+
 ## Architecture
 
 ```

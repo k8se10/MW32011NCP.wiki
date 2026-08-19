@@ -2,6 +2,8 @@
 
 > **Experimental, alpha-stage software.** This hooks directly into a live game process. Expect bugs and the occasional need to fall back to keyboard/mouse. Not affiliated with, endorsed by, or sponsored by Activision, Infinity Ward, or any of their affiliates.
 
+> **⚠️ Only v0.2.2 (GitHub-only) and v0.3.2+ are currently distributed.** Grab the latest release unless you have a specific reason not to — see [[Changelogs]] for what's changed and the [README security notice](https://github.com/k8se10/MW32011NCP#readme) for why older builds were archived.
+
 ## Requirements
 
 - **Windows** (built for 32-bit/x86 targets specifically, matching the game's own binaries) — this project does not run on macOS/Linux directly, though multiple players have reported it working through **Proton on Steam Deck/Linux**; see [[Compatibility]] for the (community-confirmed, project-untested) detail.
@@ -21,7 +23,7 @@ On first run, the project writes a fully-commented **`mw3ncp_config.ini`** next 
 
 ## Updating
 
-To update, just replace `d3d9.dll` with the new version from the latest release — your `mw3ncp_config.ini` is untouched.
+To update, just replace `d3d9.dll` with the new version from the latest release. Your `mw3ncp_config.ini` carries forward automatically (v0.2.5+) — any setting you already tuned is kept, and renamed/restructured keys are migrated to their new equivalent, so there's nothing to redo by hand.
 
 ## Uninstalling
 

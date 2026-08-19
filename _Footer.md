@@ -18,7 +18,7 @@ Restoring the native console controller experience to
 
 ---
 
-**Project Status:** Alpha — v0.2.1
+**Project Status:** Alpha — v0.3.3
 
 <br>
 

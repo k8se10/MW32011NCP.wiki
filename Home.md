@@ -4,7 +4,9 @@ Welcome to the wiki for **MW32011NCP** — a from-scratch native controller proj
 
 MW3 (2011) shipped on PC with **zero working controller input path** — no `xinput`/`dinput8` import anywhere in the binary, no hidden setting to unlock. This project doesn't fake keyboard/mouse input under a mapper tool; it hooks the game's own real engine functions directly, so analog movement, look, and most buttons are driven through the exact same internal calls a real keyboard/mouse player uses — just fed from a controller instead. See [[Technical Documentation|Technical-Documentation]] for how that actually works.
 
-> **Status: ALPHA — v0.2.1 (2026-07-20).** Not feature-complete, not fully tested end-to-end. Multiplayer (`iw5mp.exe`) hasn't been started at all. Read **Feature Status** below before assuming anything works — this project is deliberately honest about what's confirmed vs. not.
+> **Status: ALPHA — v0.3.3 (2026-08-18).** Not feature-complete, not fully tested end-to-end. Multiplayer (`iw5mp.exe`) hasn't been started at all. Read **Feature Status** below before assuming anything works — this project is deliberately honest about what's confirmed vs. not.
+
+> **⚠️ Only v0.2.2 (GitHub-only) and v0.3.2+ are currently distributed.** Versions v0.2.5 through v0.3.1.h1 have been unpublished (archived, not deleted — full git history remains) as of v0.3.3; v0.1.0-prealpha through v0.2.1 were unpublished earlier as a VAC-risk precaution. See [[Compatibility]] and the [README security notice](https://github.com/k8se10/MW32011NCP#readme) for the full reasoning.
 
 ## Feature Status
 
@@ -23,18 +25,24 @@ Everything below is organized by real confidence level: ✅ has been personally 
 - Survival ready-up, 3 of 4 Survival killstreaks (Predator Missile launch, Precision Airstrike, AI squadmate call-in)
 - Button/stick layout presets, including `TacticalLefty`
 - Console-accurate look acceleration ramp
+- **Controller-glyph icons** (in-game interact hints, menu corner hints, custom cursor) — real button icons instead of keyboard key names. A master-flag bug kept these off for everyone but the developer's own machine from v0.3.0 through v0.3.1.h1; root-caused and fixed in v0.3.2
+- **Vibration/rumble** — fire and damage rumble both physically confirmed working (an earlier version's crash-at-startup issue was fixed by rebuilding both on safer hook targets)
 
 ### 🟡 Partial (works, with a known gap)
 - Predator Missile's post-fire guidance (launch works, steering the missile doesn't yet)
 - Back button (implemented, not yet separately confirmed live)
 - DPV, Mortar, and mounted-turret sequences in specific missions — aim or fire input has a gap
-- Real in-game controller options menu — proven for bare content, blocked on a real engine limit for actual sliders/backgrounds
+- **Real in-game controller options menu** — a full from-scratch replacement screen exists (every real vanilla tab, real rebind capture) but ships as a **PREVIEW/WIP** feature: off by default, `mw3ncp_config.ini`-only, not yet played
+- **Auto-mantle while sprinting** — confirmed working (v0.3.3) after a real coupling bug was found and fixed, but still ships **off by default** by design (opt-in)
+- Highlighted-item A-glyph (menu list navigation) — shown only on a live-verified allowlist of screens, not every menu yet
+- Vibration doesn't register hits absorbed by Survival's purchasable Body Armor; in 2-player Survival co-op, damage-rumble disables itself entirely rather than risk rumbling for a teammate's hit (a real fix needs more research into "which player is me")
 
 ### ⬜ Not working yet
-- Aim assist (implemented but disabled — target classification is broken)
-- Vibration/rumble (implemented, crashed the game at startup, disabled pending a safer approach)
-- Button-glyph controller icons (menus still show keyboard key names)
+- **DualSense Bluetooth stick input** — a native raw-HID backend (bypassing Steam Input) shipped in v0.3.2/v0.3.3, but Bluetooth stick input is confirmed **garbled/unusable** on real hardware despite three real fixes; root cause still not found. **USB DualSense support has also never been independently confirmed working** — don't assume it works either
+- Aim assist — **permanently removed** (v0.2.2), not just disabled, following VAC-risk research; not coming back in its old form
 - Multiplayer (`iw5mp.exe`) — not started at all
+- Per-animation-step reload vibration — deliberately deferred, real timing data on record, not yet built
+- Dog/hyena melee-struggle prompts (Survival) have no controller-glyph coverage yet
 
 Full detail, always current: [README.md on GitHub](https://github.com/k8se10/MW32011NCP#readme).
 

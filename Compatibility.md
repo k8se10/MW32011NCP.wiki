@@ -1,5 +1,7 @@
 # Compatibility
 
+> **⚠️ Only v0.2.2 (GitHub-only) and v0.3.2+ are currently distributed.** See [[Changelogs]] and the [README security notice](https://github.com/k8se10/MW32011NCP#readme) for the full versioning/archival policy.
+
 ## Client Compatibility
 
 This project is built and verified only against **retail Steam MW3**. The table below reflects real, current status — most rows are "not yet investigated," not "confirmed working."
@@ -15,7 +17,7 @@ This project is built and verified only against **retail Steam MW3**. The table 
 
 > ### ⚠️ Do Not Use With Plutonium Multiplayer
 >
-> Plutonium's own anti-cheat is confirmed to ban **DLL injection and memory access** — a 7-day ban on first offense, permanent after. This project's entire architecture (a proxy `d3d9.dll`, function hooking, memory reads for planned aim-assist work) is exactly what that system is built to catch, regardless of the project being input-only rather than a gameplay cheat. **This is a real, confirmed risk, not a theoretical one.**
+> Plutonium's own anti-cheat is confirmed to ban **DLL injection and memory access** — a 7-day ban on first offense, permanent after. This project's entire architecture (a proxy `d3d9.dll`, function hooking, and memory reads such as the per-frame health poll used for damage rumble) is exactly what that system is built to catch, regardless of the project being input-only rather than a gameplay cheat. **This is a real, confirmed risk, not a theoretical one.** (Aim assist, this project's one feature that read *gameplay-entity* memory specifically, was permanently removed in v0.2.2 following this exact research — see [[Known Issues]].)
 
 ## Mode / Mission Compatibility
 
