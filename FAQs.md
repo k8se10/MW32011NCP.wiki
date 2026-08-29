@@ -26,7 +26,7 @@ For **retail Steam Campaign/Survival** (`iw5sp.exe`), this is a single-player/of
 
 ### Does this support all controllers?
 
-Any XInput-compatible controller (Xbox, or DualShock/DualSense through an XInput-emulating wrapper like Steam Input) — see [[Controller Setup]] for detail. As of v0.3.2, there's also a PREVIEW/WIP native DualSense backend that talks to the controller directly over raw HID, bypassing Steam Input — but its Bluetooth path is currently confirmed broken (garbled stick input) and its USB path has never been independently confirmed working either. Stick with an XInput-emulating wrapper for DualSense today unless you're specifically helping test the native path.
+Any XInput-compatible controller (Xbox, or DualShock/DualSense through an XInput-emulating wrapper like Steam Input) — see [[Controller Setup]] for detail. As of v0.3.2, there's also a native DualSense backend that talks to the controller directly over raw HID, bypassing Steam Input, plus real gyro-aim. Its Bluetooth path's stick-garbling bug is fixed and confirmed live as of v0.3.4 (a real signed-16-bit integer overflow at full-forward deflection); its USB path has still never been independently confirmed working by a separate tester, though the shared fix almost certainly applies there too.
 
 ### Does this work on Steam Deck / Linux?
 
@@ -44,7 +44,7 @@ See [[Technical Documentation]] — short version: a proxy `d3d9.dll` gets loade
 
 ### When will Beta release?
 
-No fixed date — see [[Development Notes]] for the project's stage definitions. Beta means practically feature-complete; the project is currently in Alpha. Vibration and button glyphs are both live-confirmed working now, and aim assist has been permanently removed rather than being a pending item — what's still ahead is mainly DualSense (especially Bluetooth), playtesting the preview Options screen, and closing the remaining Campaign/Special Ops and A-glyph gaps. Check [[Changelogs]] for release-by-release progress.
+No fixed date — see [[Development Notes]] for the project's stage definitions. Beta means practically feature-complete; the project is currently in Alpha. Vibration, button glyphs, DualSense (both connection types), and a new visual-enhancement suite are all live-confirmed working now, and aim assist has been permanently removed rather than being a pending item — what's still ahead is mainly playtesting the preview Options screen, fixing Survival Body Armor/reload vibration, Predator Missile's guidance feel, Campaign scripted-sequence (QTE) controller input, and closing the remaining Campaign/Special Ops and A-glyph gaps. Check [[Changelogs]] for release-by-release progress.
 
 ### Can I contribute?
 

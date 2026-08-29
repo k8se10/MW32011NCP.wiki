@@ -4,7 +4,7 @@
 
 This project uses **XInput** as its primary backend, so any XInput-compatible controller works out of the box — most commonly Xbox controllers (360/One/Series). DualShock/DualSense controllers also work through an XInput-compatible driver/wrapper (Steam Input configured to emulate an Xbox controller, DS4Windows, etc).
 
-**PREVIEW/WIP: native DualSense support (v0.3.2+).** A separate raw-HID backend now talks to a real DualSense directly, bypassing Steam Input entirely, and adds first-pass gyro-aim (`[Gyro]` in `mw3ncp_config.ini`, off by default). This exists specifically because Steam Input's own translation layer was found unreliable for this project's glyph/input detection. **Current status**: USB DualSense has never been independently confirmed working against real hardware; **Bluetooth DualSense stick input is confirmed garbled/unusable** on real hardware despite three real fixes — root cause not yet found. See [[Known Issues]] before relying on either path for gameplay; an XInput-emulating wrapper remains the safer choice for DualSense today.
+**PREVIEW/WIP: native DualSense support (v0.3.2+).** A separate raw-HID backend now talks to a real DualSense directly, bypassing Steam Input entirely, and adds real gyro-aim (`[Gyro]` in `mw3ncp_config.ini`, off by default, confirmed working on real hardware). This exists specifically because Steam Input's own translation layer was found unreliable for this project's glyph/input detection. **Current status**: **Bluetooth DualSense stick input is fixed and confirmed live by the reporting tester (v0.3.4)** — the root cause was a real signed-16-bit integer overflow at full-forward stick deflection. **USB DualSense has still never been independently confirmed working against real hardware** by a separate tester — the fix lives in code shared with the USB path, so it almost certainly applies there too, but that's not the same as a confirmation. See [[Known Issues]] before relying on USB specifically for gameplay.
 
 No plug-and-play detection UI exists — just plug in your controller before or during play. **The active controller/backend is locked once at boot (v0.3.3+)** for performance reasons — reconnecting the same device mid-session works fine, but switching to a different controller slot or between XInput/DualSense needs a relaunch to be picked up.
 
@@ -25,7 +25,7 @@ No plug-and-play detection UI exists — just plug in your controller before or 
 | Right bumper (RB) | Lethal (frag) | ✅ |
 | Y | Weapon switch; hold ~740ms in Survival to ready up between waves | ✅ |
 | Start | Opens **and** closes the pause menu | ✅ |
-| Back | Scoreboard/objectives | 🟡 Implemented, not yet separately confirmed live |
+| Back | Scoreboard/objectives | 🟡 Implemented, live-tested — zero visible effect, real cause undiagnosed |
 | D-pad | Killstreaks/attachments/loadout-dependent actionslots; also full menu item navigation with A to select | ✅ |
 | All buttons (glyph icons) | Real controller-glyph icons in in-game hints and menu corner hints, instead of keyboard key names | ✅ Confirmed live (see [[Known Issues]] for the remaining highlighted-item-glyph screen gaps) |
 | Fire / taking damage (vibration) | Controller rumble on weapon fire and taking damage | ✅ Confirmed live — see [[Configuration]]'s `[Vibration]` section |

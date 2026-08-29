@@ -27,7 +27,7 @@ All tunable values — sensitivity, ADS slowdown, hold thresholds, button/stick 
 | `[Stance]` | `ProneHoldThresholdMs` | `400` | B: hold-vs-tap threshold for the stance ladder |
 | `[Interact]` | `HoldThresholdMs` | `300` | X: how long Interact must be held before it fires (a quick tap reloads instead) |
 | `[Survival]` | `ReadyUpHoldThresholdMs` | `740` | Y: hold-to-ready-up threshold between Survival waves |
-| `[Movement]` | `AutoMantleEnabled` | `0` | **Confirmed working (v0.3.3), still off by default by design** — opt in deliberately. Automatically mantles over obstacles while sprinting and pushing the stick fully forward, gated on the game's own real ledge-availability signal |
+| `[Movement]` | `AutoMantleEnabled` | `0` | **Confirmed working (v0.3.4), still off by default by design** — opt in deliberately. Automatically mantles over obstacles while sprinting and pushing the stick fully forward, gated on the game's own real ledge-availability signal |
 | `[Movement]` | `AutoMantleForwardConeDegrees` | `45` | Total cone width, centered on straight-forward, the left stick must fall within for auto-mantle to fire |
 | `[Movement]` | `AutoMantleMinStickMagnitude` | `0.9` | Left stick deflection `[0,1]` must be at least this close to full for auto-mantle to consider firing |
 | `[Bindings]` | `ButtonLayout` | `Default` | `Default` / `Tactical` / `Lefty` / `TacticalLefty` — see [[Controller Setup]] |
@@ -39,9 +39,15 @@ All tunable values — sensitivity, ADS slowdown, hold thresholds, button/stick 
 | `[Vibration]` | `DamagePerPoint` | `0.05` | Motor strength added per point of real damage taken |
 | `[Vibration]` | `DamageMaxIntensity` | `1.0` | Hard cap on damage-rumble strength regardless of damage amount |
 | `[Vibration]` | `DamageDurationMs` | `200` | Milliseconds a damage pulse takes to decay to zero |
-| `[Gyro]` | `Enabled` | `0` | **PREVIEW/WIP, DualSense only.** Gyro-aim as an additive look delta on top of stick look. Off by default — genuinely untested against real hardware, unlike this project's other tunables |
-| `[Gyro]` | `Sensitivity` | — | Raw gyro-rate multiplier — not a claimed degrees/second conversion, real calibration hasn't been solved yet |
+| `[Gyro]` | `Enabled` | `0` | Real native gyro-aim sourced from a raw-HID DualSense (not routed through Steam Input), additive on top of right-stick look. Off by default — confirmed working on real hardware by the first live tester (2026-08-28) |
+| `[Gyro]` | `Sensitivity` | `0.25` | Raw gyro-rate multiplier — not a claimed degrees/second conversion. Lowered from an initial `1.0` per direct live-tester feedback ("far too high"), a directional correction, not a fully calibrated value |
 | `[Gyro]` | `InvertPitch` / `InvertYaw` | `0` | Correct the gyro axis-to-look mapping if it turns out backwards on your hardware (a best-effort guess, not verified live) |
+| `[Gyro]` | `OnlyWhileAds` | `0` | **New in v0.3.5.** When on, the gyro-look delta only applies while ADS is held (a common gyro-aim convention, e.g. Splatoon/Steam Input's own default). Off preserves the original always-on gyro behavior |
+| `[Video]` | `InternalRenderScalePercent` | `0` | **New in v0.3.5, PREVIEW/WIP.** Renders the actual 3D scene above or below native display resolution (`100` = native, `250` = 2.5x supersampled, etc.; `0` = feature off). Real GPU/VRAM cost, confirmed live to scale with the setting. Requires a game restart to take effect, no live hot-reload for this one setting |
+| `[Video]` | `FsrSharpenEnabled` / `FsrSharpenStrength` | `0` / `0.3` | **New in v0.3.5, PREVIEW/WIP.** AMD FSR 1.0 RCAS full-screen sharpening pass, a direct port of the real reference math. Strength is `[0.0, 1.0]`. Needs `ps_3_0` hardware, refuses gracefully otherwise |
+| `[Video]` | `MotionBlurEnabled` / `MotionBlurStrength` / `MotionBlurCenterFalloff` | `0` / `1.0` / `1.0` | **New in v0.3.5, EXPERIMENTAL.** Camera-only directional motion blur driven by real per-frame look data (controller stick/gyro only, not mouse). `CenterFalloff` `[0.0, 1.0]` keeps the screen center sharp while the periphery blurs more; `0.0` = uniform blur |
+| `[Video]` | `ForceAnisotropicFiltering` | `0` | **New in v0.3.5.** Writes the real native `r_texFilterAnisoMax`/`r_texFilterAnisoMin` dvars to `16` (maximum) |
+| `[Video]` | `ForceHighQualityShadows` / `ForceHighQualityLighting` | `0` / `0` | **New in v0.3.5.** Write real native shadow/lighting quality dvars (`sm_fastSunShadow`, `r_cacheModelLighting`/`r_cacheSModelLighting`) to their higher-quality values. Real, uncharacterized performance cost — see [[Known Issues]] |
 | `[Options]` | `UseCustomOptionsScreen` | `0` | **PREVIEW/WIP.** Enables a fully custom-drawn replacement Options screen (every real vanilla tab plus real rebind capture) that draws over the real Options screen. Compiles clean but genuinely has not been played — no in-game toggle exists on purpose. See [[Known Issues]] |
 | `[Experimental]` | `FireNotifyQueueKick` | `1` | Internal fix that makes Predator Missile's launch reach its native listener — leave on unless told otherwise |
 | `[Experimental]` | `BindResolverHookLogging` / `HudFontIdLogging` / `HudGlyphPositionLogging` | `0` | Diagnostic logging for the controller-glyph pipeline — heavy, meant for brief targeted use only, not for normal play |

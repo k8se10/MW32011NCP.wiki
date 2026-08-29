@@ -22,13 +22,17 @@ Keyboard/mouse is meant to stay strictly additive and unaffected — if you noti
 
 ### The game feels laggy or stutters during a long session
 
-**Make sure you're on v0.3.3 or later.** A real, evidence-backed extended-session stuttering bug (a log file that grew unbounded, a controller-poll thread that never stopped over-scanning, and a diagnostic log with broken dedup) was found and fixed in v0.3.3 — confirmed "much better" in direct testing. If you're still on an older build, updating is the fix, not a config change. One narrower residual dip (specifically when looking toward enemies) remains open and is believed GPU-side, not something this project's own hooks are causing — see [[Known Issues]].
+**Make sure you're on v0.3.5 or later.** Two separate stuttering investigations have shipped real fixes: v0.3.3 fixed an unbounded log file, a controller-poll thread that never stopped over-scanning, and a diagnostic log with broken dedup. v0.3.5 went much further — a recurring freeze every 2-5 seconds was root-caused to five independent causes (a fixed-rate poll thread, synchronous vibration writes, an uninstrumented config-hot-reload file check, a synchronous log flush, and uncached per-frame text measurement) and fixed by moving each onto its own dedicated background thread. If you're on an older build, updating is the fix, not a config change. One narrower residual dip remains open above 1080p resolution specifically (confirmed fine at 1080p and 4:3) and is believed GPU-side, not something this project's own hooks are causing — see [[Known Issues]].
+
+### The game becomes unstable, freezes, or crashes hours after playing with a visual-enhancement setting enabled
+
+**If you ever enabled `ForceD3D9On12`, disable it and do not re-enable it.** That setting was **removed entirely in v0.3.5** after real-world evidence showed enabling it even once can leave the system in a bad driver-level state that outlives turning it back off, causing crashes in later sessions with the setting already disabled. If you're on an older build that still has it, update and leave it off. This is unrelated to the other, safe visual-enhancement toggles (`InternalRenderScalePercent`, `FsrSharpenEnabled`, `MotionBlurEnabled`, `ForceAnisotropicFiltering`, `ForceHighQualityShadows`/`Lighting`) — running all of those together is genuinely GPU-intensive but not unsafe, see [[Known Issues]].
 
 ### The game crashes or gets stuck
 
 - Grab `proxy_d3d9.log` immediately — for a crash, the log often shows hooks installing successfully followed by an abrupt stop, which is a real, useful signature for diagnosing the cause.
 - Note what you were doing right before it happened (which mission/mode, which button, ADS or not, etc.) — as specific as possible.
-- If you enabled a PREVIEW/WIP feature (the custom Options screen, native DualSense/gyro support) and hit a crash, mention that explicitly — those are the least-tested parts of the current build. See [[Known Issues]].
+- If you enabled a PREVIEW/WIP or EXPERIMENTAL feature (the custom Options screen, the v0.3.5 visual-enhancement suite — render scale, FSR sharpening, motion blur) and hit a crash, mention that explicitly — those are the least-tested parts of the current build. See [[Known Issues]].
 
 ### Reporting a Bug
 
@@ -36,7 +40,7 @@ The best place for player-facing bug reports and feedback is the project's **Nex
 - What you were doing, what you expected, and what happened instead.
 - Your `proxy_d3d9.log` file, especially if the game crashed or got stuck.
 - Which mission/mode (Campaign mission name, or Survival) if relevant.
-- Your controller type and connection (Xbox/XInput, or DualSense USB/Bluetooth) — DualSense reports in particular are actively being chased, see [[Known Issues]].
+- Your controller type and connection (Xbox/XInput, or DualSense USB/Bluetooth) — DualSense USB reports in particular are still needed, since USB has never been independently confirmed by a separate tester, see [[Known Issues]].
 
 See [`CONTRIBUTING.md`](https://github.com/k8se10/MW32011NCP/blob/main/CONTRIBUTING.md) on GitHub if you'd like to help fix something yourself.
 
