@@ -3,12 +3,12 @@
 <div align="center">
 
 ### MW32011NCP
-**MW3 2011 Native Controller Project**
+**MW3 2011 Native Controller & Enhancement Project**
 
 <br>
 
-Restoring the native console controller experience to  
-**Call of Duty: Modern Warfare 3 (2011) on PC**
+Restoring the native console controller experience — and more —
+to **Call of Duty: Modern Warfare 3 (2011) on PC**
 
 <br>
 
@@ -18,7 +18,7 @@ Restoring the native console controller experience to
 
 ---
 
-**Project Status:** Alpha — v0.3.5
+**Project Status:** Alpha — v0.0.1-x64
 
 <br>
 

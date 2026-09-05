@@ -4,7 +4,7 @@
 
 ### What is this project?
 
-A from-scratch native controller project for Call of Duty: Modern Warfare 3 (2011). It hooks the game's own real internal functions to drive analog movement, look, and buttons directly — not a keyboard/mouse-emulation mapper wearing a controller icon. See [[Technical Documentation]] for how.
+A from-scratch native controller and enhancement project for Call of Duty: Modern Warfare 3 (2011). It hooks the game's own real internal functions to drive analog movement, look, and buttons directly — not a keyboard/mouse-emulation mapper wearing a controller icon. See [[Technical Documentation]] for how.
 
 ### Why was this created?
 
@@ -20,31 +20,35 @@ For **retail Steam Campaign/Survival** (`iw5sp.exe`), this is a single-player/of
 
 ## Technical
 
+### Why is there no download available right now?
+
+MW3 (2011) received its first-ever binary update, recompiling the game from 32-bit to 64-bit — a hard architectural break for every hook this project had found. The project is being rebuilt from that foundation. See [[Home]] for current progress.
+
 ### Does this work with Multiplayer?
 
 **Not yet — Multiplayer hasn't been started at all.** `iw5mp.exe` is a completely separate binary from Campaign/Survival's `iw5sp.exe`, needing its own full reverse-engineering pass from scratch. There's also an open, unresolved question about anti-cheat exposure on retail Multiplayer (VAC is confirmed active there) that needs to be worked through before that effort begins.
 
 ### Does this support all controllers?
 
-Any XInput-compatible controller (Xbox, or DualShock/DualSense through an XInput-emulating wrapper like Steam Input) — see [[Controller Setup]] for detail. As of v0.3.2, there's also a native DualSense backend that talks to the controller directly over raw HID, bypassing Steam Input, plus real gyro-aim. Its Bluetooth path's stick-garbling bug is fixed and confirmed live as of v0.3.4 (a real signed-16-bit integer overflow at full-forward deflection); its USB path has still never been independently confirmed working by a separate tester, though the shared fix almost certainly applies there too.
+Any XInput-compatible controller (Xbox, or DualShock/DualSense through an XInput-emulating wrapper like Steam Input) — see [[Controller Setup]] for detail. A native DualSense backend (raw HID, bypassing Steam Input, plus gyro-aim) existed on the prior 32-bit line but hasn't been ported to the current rebuild yet.
 
 ### Does this work on Steam Deck / Linux?
 
-Multiple independent players have reported it working via Proton, including on real Steam Deck hardware — but this hasn't been independently verified by the project itself yet. See [[Compatibility]] for the honest current status.
+Multiple independent players reported it working via Proton on the prior line, including on real Steam Deck hardware — not yet independently verified on the current rebuild. See [[Compatibility]] for the honest current status.
 
 ### Why doesn't [feature X] work yet?
 
-Check [[Known Issues]] first — it's a real, current, honest breakdown of exactly what's confirmed working, partial, or not implemented. This is an alpha, from-scratch RE project; most gaps are documented, understood, and being actively worked on, not silent bugs.
+Check [[Known Issues]] first — it's a real, current, honest breakdown of exactly what's confirmed working, build-verified-but-unconfirmed, or not yet implemented. This is an alpha, from-scratch RE project rebuilding after a major architecture break; most gaps are documented, understood, and being actively worked on, not silent bugs.
 
 ### How does this actually work, technically?
 
-See [[Technical Documentation]] — short version: a proxy `d3d9.dll` gets loaded by the game (standard Windows DLL search order), hooks a handful of real internal engine functions, and polls XInput to feed them, all from inside the game's own process on the game's own frame tick.
+See [[Technical Documentation]] — short version: a proxy `d3d9.dll` gets loaded by the game (standard Windows DLL search order), hooks a handful of real internal engine functions (found via runtime signature scanning), and polls XInput to feed them, all from inside the game's own process on the game's own frame tick.
 
 ## Development
 
-### When will Beta release?
+### When will a release ship?
 
-No fixed date — see [[Development Notes]] for the project's stage definitions. Beta means practically feature-complete; the project is currently in Alpha. Vibration, button glyphs, DualSense (both connection types), and a new visual-enhancement suite are all live-confirmed working now, and aim assist has been permanently removed rather than being a pending item — what's still ahead is mainly playtesting the preview Options screen, fixing Survival Body Armor/reload vibration, Predator Missile's guidance feel, Campaign scripted-sequence (QTE) controller input, and closing the remaining Campaign/Special Ops and A-glyph gaps. Check [[Changelogs]] for release-by-release progress.
+No fixed date — see [[Development Notes]] for the project's stage definitions. The release gate is reaching feature parity with the prior 32-bit line's own final state (every control, the visual-enhancement suite, the custom Options screen) before the first `-x64` release ships. Check [[Changelogs]] for progress.
 
 ### Can I contribute?
 
