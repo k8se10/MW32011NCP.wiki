@@ -33,7 +33,7 @@ This project is built and verified only against **retail Steam MW3**.
 | **Survival** | ✅ Recommended. Every core control is live-confirmed, including Predator Missile guidance. |
 | **Campaign** | 🟡 Best-effort. Playable on controller; not held to Survival's live-test bar. |
 | **Special Ops missions** | 🟡 Not tracked mission by mission. They run on the same binary as Campaign/Survival. |
-| **Multiplayer** | 🟡 Partial. Controller menu navigation, Sprint and Hold Breath, render scale, the performance fixes and the netcode fixes. No controller movement, aiming or firing yet; Vulkan/DLSS, motion blur and FSR are Campaign/Survival-only. |
+| **Multiplayer** | 🟡 Partial. Controller menu navigation, render scale, the performance fixes and the netcode fixes. No controller movement, aiming, firing, Sprint or Hold Breath yet (built, held back over a jitter bug); Vulkan/DLSS, motion blur and FSR are Campaign/Survival-only. |
 
 **Multiplayer and VAC:** VAC is active on retail Multiplayer. No user of this mod has reported a ban, but the risk is real. Every Multiplayer launch shows a notice saying so.
 
@@ -46,7 +46,7 @@ These sections needed a keyboard/mouse fallback on the old 32-bit line. Their x6
 | Hunter Killer | DPV underwater aiming | ✅ Fixed (2026-09-14) |
 | Goalpost | Mortar and M2 turret aiming | ✅ Fixed (2026-09-14) |
 | Dust to Dust | Elevator/chopper jump QTE | ✅ Fixed (2026-09-14) |
-| Iron Lady (AC-130) | Gun switching (105/40/25mm) | 🟡 Likely works since `v0.0.4-x64` (Y sends the command the gunship script listens for); not confirmed in game |
+| Iron Lady (AC-130) | Gun switching (105/40/25mm) | 🟡 Likely works since `v0.0.5-x64` (Y sends the command the gunship script listens for); not confirmed in game |
 | Turbulence | A scripted sequence where the player should be frozen but isn't | Not re-tested on x64 |
 | Mind the Gap | A vehicle-exit prompt | Not re-tested on x64 |
 
